@@ -79,3 +79,177 @@ body::before {
   .seal,.heart-card::before { animation:none!important; }
   .box,.gold-btn,.venue img,.wish { transition:none!important; }
 }
+
+
+/* ===== COHESIVE EDITORIAL WEDDING DESIGN ===== */
+:root {
+  --wine: #3a0712;
+  --wine2: #21030a;
+  --gold: #c39a42;
+  --gold2: #f3dfaa;
+  --ivory: #fbf8f2;
+  --ink: #2c201d;
+}
+body {
+  background:
+    radial-gradient(ellipse at 8% 12%, #eadcc8 0, transparent 27rem),
+    radial-gradient(ellipse at 94% 42%, #efe2d4 0, transparent 30rem),
+    #f8f4ed;
+}
+.site { max-width: 900px; padding: 18px 22px 70px; }
+.nav {
+  max-width: 860px; margin: 0 auto 26px; padding: 12px 20px;
+  background:rgba(251,248,242,.92); border:1px solid #c39a427a;
+  box-shadow:0 12px 35px #32101912;
+}
+.brand { font-size:19px; letter-spacing:.4px; }
+.audio-btn { padding:9px 15px; background:#3a07120a; }
+
+/* A full-bleed photographic hero using the actual church image in the repo. */
+#top.hero {
+  isolation:isolate; overflow:hidden; position:relative;
+  min-height:520px; padding:64px 34px 34px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:#fff8e9; border:1px solid #c39a42;
+  border-radius:28px;
+  background:
+    linear-gradient(180deg,rgba(24,3,9,.45),rgba(28,3,10,.86) 62%,#21030a 100%),
+    url("assets/church.webp") center 42% / cover no-repeat;
+  box-shadow:0 28px 70px #2b07152b;
+}
+#top.hero::before {
+  content:""; position:absolute; inset:12px; z-index:-1;
+  border:1px solid #f3dfaa9c; border-radius:19px;
+  background:linear-gradient(135deg,#fff2 0%,transparent 28%,transparent 70%,#fff1 100%);
+}
+#top.hero::after {
+  content:"✦"; position:absolute; top:28px; right:32px;
+  color:#f3dfaa; font-size:20px; text-shadow:0 0 18px #f3dfaa;
+}
+#top.hero .eyebrow { color:#f3dfaa; letter-spacing:3px; }
+#top.hero .cross.gold { color:#f3dfaa; margin:12px 0 0; text-shadow:0 0 22px #f3dfaa88; }
+#top.hero .script {
+  margin:8px 0 6px; font-size:clamp(54px,10vw,88px);
+  color:#f9e8bd; background:none; -webkit-text-fill-color:#f9e8bd;
+  text-shadow:0 4px 24px #0009,0 0 30px #f3dfaa55;
+}
+#top.hero h2 {
+  color:#fff8e9; font:600 13px var(--body);
+  letter-spacing:4px; margin:4px 0 0;
+}
+#top.hero .date-line {
+  color:#f3dfaa; margin:24px 0 5px; font-size:13px;
+  letter-spacing:2px;
+}
+#top.hero .event-line { color:#fff8e9; font-size:13px; }
+#top.hero .countdown {
+  width:min(560px,100%); margin-top:32px;
+  background:#170208b8; border:1px solid #d6b66c99;
+  backdrop-filter:blur(12px); box-shadow:0 14px 36px #0004;
+}
+#top.hero .count-grid div {
+  background:#fffaf0; border:1px solid #d6b66c88;
+  box-shadow:0 5px 14px #0002;
+}
+#top.hero .count-grid b { color:#3a0712; font-size:30px; }
+#top.hero .count-grid small { color:#715c4b; }
+
+/* Clearer section rhythm and a more considered editorial card system. */
+.card {
+  border:1px solid #d6c29b;
+  border-radius:20px;
+  background:rgba(255,253,248,.94);
+  box-shadow:0 14px 38px #35111a0d;
+  backdrop-filter:blur(8px);
+}
+.card::before { inset:7px; border-color:#c39a4225; border-radius:14px; }
+.site > section:not(#top) { margin-top:26px; }
+.section-title { font-size:clamp(31px,5vw,39px); margin-bottom:20px; }
+.eyebrow { color:#96702d; letter-spacing:2.5px; }
+.family-grid { gap:16px; }
+.family-grid article {
+  position:relative; padding:24px 18px;
+  background:linear-gradient(145deg,#fffdf8,#f6eee2);
+  border:1px solid #d6c29b; border-radius:16px;
+}
+.family-grid article::before {
+  content:"✦"; display:block; color:#b18a3d; font-size:16px; margin-bottom:8px;
+}
+.family-grid b { letter-spacing:1.5px; font-size:10px; color:#8a672c; }
+.family-grid p { font:600 21px/1.25 var(--head); color:#3a0712; }
+.family-grid small { font-size:12px; }
+.quote {
+  padding:35px 25px; border:1px solid #c39a42;
+  background:
+    radial-gradient(ellipse at 50% 0%,#6b1b2b 0,#3a0712 65%,#21030a 100%);
+  box-shadow:0 18px 45px #3a07121c;
+}
+.quote::before { border-color:#e8ce8b55; }
+.quote span { color:#e4c77f; font-size:72px; }
+.quote blockquote { font-size:clamp(25px,4vw,34px); color:#fff0c9; }
+.quote cite { color:#e4c77f; }
+.detail-grid { gap:13px; }
+.detail-grid article {
+  min-height:108px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:7px;
+  padding:18px 12px; border:1px solid #d6c29b;
+  background:linear-gradient(145deg,#fffdf9,#f5ecdf);
+  border-radius:15px; transition:transform .25s,box-shadow .25s;
+}
+.detail-grid article:hover { transform:translateY(-3px); box-shadow:0 12px 22px #3a071214; }
+.detail-grid b { font-size:11px; letter-spacing:1px; }
+.detail-grid small { font-size:12px; }
+.venue {
+  border:1px solid #c39a42; border-radius:22px;
+  background:#fffdf8; box-shadow:0 20px 48px #35111a18;
+}
+.venue img { min-height:350px; }
+.venue-copy { padding:30px 26px; }
+.venue-copy h2 { font-size:clamp(27px,4vw,35px); }
+.venue-copy p { color:#69564e; }
+.map-btn { margin-top:12px; }
+.two-col { gap:18px; }
+.two-col .card {
+  padding:28px 22px; border-color:#d6c29b;
+  background:linear-gradient(145deg,#fffdf9,#f6eee3);
+}
+.two-col h3 { font-size:27px; }
+.outline-btn { border-color:#c39a4288; transition:background .2s,color .2s; }
+.outline-btn:hover { background:#3a0712; color:#f3dfaa; }
+#wishes.card { padding:34px 26px; }
+#wish-form { max-width:620px; margin:24px auto; }
+input,textarea { border-color:#d8c7a8; background:#fffefa; }
+input:focus,textarea:focus { border-color:#9b742d; box-shadow:0 0 0 3px #c39a421c; }
+.footer {
+  margin-top:30px!important; padding:38px 22px;
+  border-color:#c39a42; background:linear-gradient(145deg,#fffdf8,#f2e7d8);
+}
+.footer-message { max-width:520px; margin:0 auto 14px; }
+.footer .script { font-size:clamp(48px,8vw,66px); }
+#luxury-progress { height:3px; }
+#petal-canvas { opacity:.72; }
+
+/* Small screens: retain the editorial feel without squeezing the content. */
+@media(max-width:600px) {
+  .site { padding:10px 13px 48px; }
+  .nav { margin-bottom:17px; padding:10px 13px; }
+  .brand { font-size:16px; }
+  #top.hero { min-height:500px; padding:52px 20px 25px; border-radius:22px; }
+  #top.hero::before { inset:8px; border-radius:15px; }
+  #top.hero::after { top:20px; right:23px; }
+  #top.hero .script { font-size:clamp(49px,12vw,68px); }
+  #top.hero h2 { font-size:11px; letter-spacing:2.8px; }
+  #top.hero .event-line { max-width:280px; line-height:1.8; }
+  #top.hero .countdown { margin-top:25px; padding:15px 9px; }
+  #top.hero .count-grid { gap:5px; }
+  #top.hero .count-grid b { font-size:25px; }
+  #top.hero .count-grid small { font-size:9px; }
+  .family-grid { grid-template-columns:1fr; }
+  .family-grid article { padding:19px 15px; }
+  .venue img { height:310px; min-height:0; object-position:center 43%; }
+  .venue-copy { padding:25px 20px; }
+  #wishes.card { padding:27px 17px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .detail-grid article,.outline-btn { transition:none!important; }
+}
