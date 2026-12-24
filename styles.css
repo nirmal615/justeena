@@ -253,3 +253,90 @@ input:focus,textarea:focus { border-color:#9b742d; box-shadow:0 0 0 3px #c39a421
 @media(prefers-reduced-motion:reduce) {
   .detail-grid article,.outline-btn { transition:none!important; }
 }
+
+
+/* ===== 3D BURGUNDY VELVET INVITATION BOX ===== */
+.stage#unboxing-stage { background:
+  radial-gradient(ellipse at 50% 44%,rgba(117,49,55,.32),transparent 42%),
+  radial-gradient(circle at center,#310711 0%,#170208 58%,#090104 100%); }
+.stage#unboxing-stage .glow { width:min(680px,100vw); height:min(680px,100vw); opacity:.7; }
+.stage#unboxing-stage .intro-script { font-size:clamp(26px,5vw,39px); letter-spacing:.3px; }
+.stage#unboxing-stage .intro-date { margin-top:14px; margin-bottom:36px; color:#e8ca83; }
+.box-wrap { perspective:1200px; -webkit-tap-highlight-color:transparent; }
+.box {
+  width:min(320px,80vw); height:210px; border-radius:13px;
+  transform-style:preserve-3d; transform:rotateX(3deg);
+  background:
+    radial-gradient(ellipse at 22% 18%,rgba(255,255,255,.12),transparent 30%),
+    repeating-linear-gradient(112deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+    linear-gradient(145deg,#561321 0%,#350813 44%,#21040b 100%);
+  border:1px solid #d9b65e99;
+  box-shadow:0 36px 65px #000b,0 10px 22px #0008,inset 0 1px 1px #fff3,inset 0 -18px 28px #08010480,0 0 42px #c59a3b24;
+  overflow:visible;
+}
+.box::before {
+  content:""; position:absolute; left:8px; right:8px; bottom:-15px; height:17px;
+  border:1px solid #8e671e; border-top:0; border-radius:0 0 10px 10px;
+  background:linear-gradient(90deg,#24040b,#641426 45%,#26040b);
+  transform:translateZ(-8px); box-shadow:0 16px 22px #0008;
+}
+.box::after {
+  content:""; position:absolute; inset:5px; border:1px solid #f4df9b36;
+  border-radius:9px; pointer-events:none; transform:translateZ(2px);
+}
+.lid {
+  overflow:hidden; border:1px solid #d7b65d99;
+  background:
+    radial-gradient(ellipse at 30% 18%,rgba(255,255,255,.13),transparent 42%),
+    repeating-linear-gradient(118deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),
+    linear-gradient(145deg,#641629 0%,#4b0d1b 45%,#2a050e 100%);
+  box-shadow:inset 0 2px 8px #fff2,inset 0 -14px 22px #14010780,0 8px 20px #0005;
+  transform-origin:50% 0%;
+}
+.lid::before {
+  content:""; position:absolute; inset:13px; border:1px solid #e6c87899;
+  border-radius:7px; box-shadow:inset 0 0 0 3px #d4af3717,0 0 15px #d4af3717;
+}
+.lid::after {
+  content:"J  ✦  J"; position:absolute; inset:0; display:grid; place-items:center;
+  padding-top:2px; border:0; color:#f6e4ad; font:600 35px var(--head);
+  letter-spacing:4px; text-shadow:0 2px 12px #f4d88788,0 3px 5px #0009;
+}
+.lid b { display:none; }
+.letter {
+  inset:14px; border-radius:5px; padding:12px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#fff 0%,#f8f0df 80%);
+  box-shadow:0 8px 20px #0006;
+}
+.letter::before { content:"✦"; color:#b48a38; font-size:14px; }
+.letter strong { font-size:25px; letter-spacing:3px; }
+.letter small { font:italic 12px var(--head); }
+.ribbon-v,.ribbon-h {
+  background:linear-gradient(90deg,#805412 0%,#d6b45b 18%,#fff1b5 34%,#b8872d 54%,#f9e7a0 76%,#8d641c 100%);
+  box-shadow:0 2px 8px #0008,inset 0 0 3px #fff9;
+}
+.ribbon-v { width:32px; }
+.ribbon-h { height:30px; }
+.seal {
+  width:76px;height:76px;border:2px solid #f8e8b5;
+  background:
+    radial-gradient(circle at 32% 25%,#f2d88e 0%,#bd8d32 35%,#805516 76%,#4c2e0b 100%);
+  color:#4a0814; font-size:28px;
+  box-shadow:0 7px 18px #0009,0 0 0 4px #d4af372b,0 0 28px #d4af3770,inset 0 2px 5px #fff8,inset 0 -5px 9px #432906;
+}
+.seal::before { content:"";position:absolute;inset:5px;border:1px dashed #fff0b8a6;border-radius:50%; }
+.seal small { position:relative;z-index:1;font-size:8px; }
+.box-wrap.open .box { animation:boxLift .9s ease forwards; }
+.box-wrap.open .lid { transform:translateY(-128%) rotateX(48deg) rotateZ(-3deg); opacity:0; }
+.box-wrap.open .letter { animation:letterRise 1.05s .18s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes boxLift { 45%{transform:translateY(-9px) rotateX(5deg) scale(1.025)} 100%{transform:translateY(0) rotateX(0) scale(1)} }
+@keyframes letterRise { from{transform:translateY(0) scale(.96);opacity:.7} to{transform:translateY(-52px) scale(1.04);opacity:1} }
+.tap { color:#f3dfaa; letter-spacing:1px; text-shadow:0 1px 12px #f3dfaa55; }
+@media(max-width:560px) {
+  .box { width:min(300px,78vw);height:195px; }
+  .stage#unboxing-stage .intro-date { margin-bottom:30px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .box-wrap.open .box,.box-wrap.open .letter { animation:none!important; }
+}
