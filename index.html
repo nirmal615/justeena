@@ -29,23 +29,37 @@
     </button>
   </section>
 
-  <section id="heart-reveal-stage" class="stage jewel-scene" aria-label="Three-dimensional wedding rings and roses">
-    <div class="scene-spotlight"></div>
-    <div class="scene-stars" aria-hidden="true"></div>
-    <p class="scene-kicker">A LOVE MADE TO LAST</p>
-    <div class="jewel-display" aria-label="Intertwined gold wedding rings on a velvet pedestal">
-      <div class="ring-orbit orbit-a"><span class="ring-glint"></span></div>
-      <div class="ring-orbit orbit-b"><span class="ring-glint"></span></div>
-      <div class="rose rose-left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
-      <div class="rose rose-right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
-      <div class="pedestal-top"></div>
-      <div class="pedestal-body"><span>J <em>✦</em> J</span></div>
-      <div class="pedestal-base"></div>
+  <section id="heart-reveal-stage" class="stage crystal-scene" aria-label="Floating ruby crystal heart">
+    <div class="crystal-spotlight"></div>
+    <div class="crystal-halo halo-one"></div><div class="crystal-halo halo-two"></div>
+    <p class="crystal-kicker">A LOVE THAT SHINES FOREVER</p>
+    <div class="crystal-stage">
+      <div class="crystal-heart-wrap">
+        <svg class="crystal-heart" viewBox="0 0 300 280" role="img" aria-label="Faceted ruby crystal heart">
+          <defs>
+            <linearGradient id="rubyMain" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9f0"/><stop offset=".25" stop-color="#d95b83"/><stop offset=".58" stop-color="#8c123d"/><stop offset="1" stop-color="#31051c"/></linearGradient>
+            <linearGradient id="rubyLight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4f7"/><stop offset="1" stop-color="#d63d73"/></linearGradient>
+            <linearGradient id="rubyDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a92152"/><stop offset="1" stop-color="#260316"/></linearGradient>
+          </defs>
+          <path d="M150 253 28 126C-8 70 28 14 82 17c31 1 53 21 68 46 15-25 37-45 68-46 54-3 90 53 54 109Z" fill="url(#rubyMain)" stroke="#f9d9e4" stroke-width="3"/>
+          <path d="M150 63 82 17 28 126 150 253Z" fill="#f48aa9" opacity=".46"/>
+          <path d="M150 63 218 17 272 126 150 253Z" fill="#4d0829" opacity=".55"/>
+          <path d="M28 126 82 17 150 63 150 253Z" fill="url(#rubyLight)" opacity=".38"/>
+          <path d="M272 126 218 17 150 63 150 253Z" fill="url(#rubyDark)" opacity=".75"/>
+          <path d="M28 126 150 63 272 126" fill="none" stroke="#ffeaf1" stroke-width="2" opacity=".75"/>
+          <path d="M82 17 150 63 218 17M28 126 150 253 272 126" fill="none" stroke="#ffd9e5" stroke-width="2" opacity=".7"/>
+          <path d="M150 63V253M82 17 28 126M218 17 272 126" fill="none" stroke="#fff0f5" stroke-width="1.5" opacity=".55"/>
+          <path d="M47 91 78 35 110 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <span class="heart-spark spark-a">✦</span><span class="heart-spark spark-b">✧</span><span class="heart-spark spark-c">✦</span>
+      </div>
+      <div class="crystal-reflection"></div>
+      <div class="crystal-platform"><span>J <i>✦</i> J</span></div>
     </div>
-    <h2 class="scene-names">Justeena <i>&amp;</i> Jobin</h2>
-    <p class="scene-subtitle">TWO LIVES · ONE BEAUTIFUL PROMISE</p>
-    <p class="scene-date">02 JANUARY 2027&nbsp; · &nbsp; MUTHOLAPURAM</p>
-    <button id="enter-invitation-btn" class="gold-btn scene-enter">Enter the celebration <span>↗</span></button>
+    <h2 class="crystal-names">Justeena <i>&amp;</i> Jobin</h2>
+    <p class="crystal-subtitle">TWO HEARTS · ONE FOREVER</p>
+    <p class="crystal-date">02 JANUARY 2027&nbsp; · &nbsp; MUTHOLAPURAM</p>
+    <button id="enter-invitation-btn" class="gold-btn crystal-enter">Enter the celebration <span>↗</span></button>
   </section>
 
   <main id="main-app" class="site locked">
