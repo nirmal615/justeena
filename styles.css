@@ -1050,3 +1050,42 @@ input:focus,textarea:focus { border-color:#9b742d; box-shadow:0 0 0 3px #c39a421
 @media(prefers-reduced-motion:reduce) {
   .diamond-flash,.diamond-dust {animation:none!important;opacity:.35}
 }
+
+
+/* Faceted diamonds mounted on both gold wedding bands */
+.ring-orbit::before { content:none; }
+.ring-gem {
+  position:absolute;z-index:4;top:-25px;left:50%;
+  width:25px;height:29px;transform:translateX(-50%) rotate(45deg);
+  display:block;border:1px solid #fffbe7;border-radius:4px 4px 7px 4px;
+  background:
+    linear-gradient(135deg,transparent 48%,#fff 49% 51%,transparent 52%),
+    linear-gradient(45deg,transparent 48%,#fff9 49% 51%,transparent 52%),
+    conic-gradient(from 25deg at 50% 42%,#fff 0deg,#b9e6ef 55deg,#fff 105deg,#83b8c9 165deg,#fff 225deg,#d8f4fa 285deg,#fff 360deg);
+  box-shadow:0 0 7px 2px #fff8d5,0 0 17px 5px #d8f2ff99,0 0 28px #e8c87577;
+  clip-path:polygon(50% 0,100% 29%,82% 100%,18% 100%,0 29%);
+  animation:gemFire 3.2s ease-in-out infinite;
+}
+.ring-gem::before,.ring-gem::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+}
+.ring-gem::before {
+  background:linear-gradient(115deg,transparent 0 34%,#fff 35% 39%,#ffffff55 40% 47%,transparent 48%);
+  clip-path:polygon(50% 0,100% 29%,82% 100%,18% 100%,0 29%);
+}
+.ring-gem::after {
+  left:50%;top:8%;width:1px;height:85%;background:#ffffffd9;
+  box-shadow:-7px 5px 0 -0.3px #fff9,7px 5px 0 -0.3px #fff9;
+}
+.ring-gem i {
+  position:absolute;z-index:2;left:50%;top:8%;width:5px;height:5px;
+  transform:translateX(-50%);border-radius:50%;background:#fff;
+  box-shadow:0 0 8px 3px #fff,0 0 18px 5px #c9f0ff;
+}
+.orbit-b .ring-gem {width:20px;height:24px;top:-21px;animation-delay:1.2s}
+@keyframes gemFire {
+  0%,100% {filter:brightness(.9) drop-shadow(0 0 3px #fff5c5); }
+  45% {filter:brightness(1.45) drop-shadow(0 0 10px #fff) drop-shadow(0 0 18px #bcecff); }
+  58% {filter:brightness(1.05) drop-shadow(0 0 5px #fff5c5); }
+}
+@media(prefers-reduced-motion:reduce) { .ring-gem {animation:none!important} }
