@@ -4,11 +4,71 @@
   const couple = "Justeena & Jobin";
   const target = new Date("2027-01-02T10:30:00+05:30").getTime();
 
+  // Cinematic opening audio: a soft velvet-box sweep and crystal chimes.
+  // Audio starts only after the visitor taps the invitation (mobile-browser friendly).
+  let openingAudio = null;
+  function playOpeningSound() {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      openingAudio ||= new AudioContextClass();
+      if (openingAudio.state === "suspended") openingAudio.resume();
+      const now = openingAudio.currentTime;
+      const sweep = openingAudio.createOscillator();
+      const sweepGain = openingAudio.createGain();
+      sweep.type = "sine";
+      sweep.frequency.setValueAtTime(105, now);
+      sweep.frequency.exponentialRampToValueAtTime(520, now + .72);
+      sweepGain.gain.setValueAtTime(.0001, now);
+      sweepGain.gain.exponentialRampToValueAtTime(.11, now + .12);
+      sweepGain.gain.exponentialRampToValueAtTime(.0001, now + .85);
+      sweep.connect(sweepGain); sweepGain.connect(openingAudio.destination);
+      sweep.start(now); sweep.stop(now + .88);
+      [659.25, 783.99, 1046.5, 1318.51].forEach((hz, i) => {
+        const start = now + .28 + i * .13;
+        const osc = openingAudio.createOscillator();
+        const gain = openingAudio.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(hz, start);
+        gain.gain.setValueAtTime(.0001, start);
+        gain.gain.exponentialRampToValueAtTime(.075, start + .025);
+        gain.gain.exponentialRampToValueAtTime(.0001, start + 1.45);
+        osc.connect(gain); gain.connect(openingAudio.destination);
+        osc.start(start); osc.stop(start + 1.5);
+      });
+    } catch (error) { /* Sound is an enhancement; opening must always work. */ }
+  }
+
+  function burstGoldDust() {
+    const box = $("royal-box").getBoundingClientRect();
+    const originX = box.left + box.width / 2;
+    const originY = box.top + box.height / 2;
+    for (let i = 0; i < 34; i++) {
+      const particle = document.createElement("i");
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 35 + Math.random() * 125;
+      particle.setAttribute("aria-hidden", "true");
+      Object.assign(particle.style, {
+        position:"fixed", left:originX+"px", top:originY+"px", zIndex:30,
+        width:(2+Math.random()*4)+"px", height:(2+Math.random()*4)+"px",
+        borderRadius:"50%", background:Math.random()>.35?"#f9e79f":"#d4af37",
+        boxShadow:"0 0 10px #f9e79f", pointerEvents:"none"
+      });
+      document.body.appendChild(particle);
+      const animation = particle.animate([
+        { transform:"translate(0,0) scale(1)", opacity:1 },
+        { transform:`translate(${Math.cos(angle)*distance}px,${Math.sin(angle)*distance}px) scale(0)`, opacity:0 }
+      ], { duration:700+Math.random()*450, easing:"cubic-bezier(.15,.75,.25,1)" });
+      animation.onfinish = () => particle.remove();
+    }
+  }
+
   // Stage transitions
   $("royal-box").addEventListener("click", () => {
     const box = $("royal-box");
     if (box.classList.contains("open")) return;
     box.classList.add("open");
+    playOpeningSound();
+    burstGoldDust();
     setTimeout(() => {
       $("unboxing-stage").classList.remove("active");
       setTimeout(() => $("heart-reveal-stage").classList.add("active"), 350);
