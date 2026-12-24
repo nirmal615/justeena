@@ -340,3 +340,55 @@ input:focus,textarea:focus { border-color:#9b742d; box-shadow:0 0 0 3px #c39a421
 @media(prefers-reduced-motion:reduce) {
   .box-wrap.open .box,.box-wrap.open .letter { animation:none!important; }
 }
+
+
+/* ===== REAL HINGED LID: OPENS BACKWARDS IN 3D ===== */
+.box-wrap { perspective:1400px; perspective-origin:50% 42%; }
+.box { transform-style:preserve-3d; }
+.lid {
+  transform-origin:50% 0%;
+  transform:translateZ(5px) rotateX(0deg);
+  transform-style:preserve-3d;
+  backface-visibility:visible;
+  opacity:1;
+  transition:
+    transform 1.35s cubic-bezier(.22,.72,.18,1),
+    box-shadow 1.1s ease;
+  z-index:8;
+  will-change:transform;
+  box-shadow:inset 0 2px 8px #fff2,inset 0 -14px 22px #14010780,0 8px 20px #0005;
+}
+.lid::before { backface-visibility:hidden; }
+.lid::after { backface-visibility:hidden; }
+.box-wrap.open .lid {
+  /* Positive X rotation sends the front edge away from the viewer,
+     like a real hinged presentation box opening backwards. */
+  transform:translateY(-1px) translateZ(4px) rotateX(112deg);
+  opacity:1;
+  box-shadow:inset 0 2px 8px #fff2,0 18px 30px #0007;
+}
+.box-wrap.open .box { animation:none; }
+.box-wrap.open .letter {
+  animation:letterRise 1s .38s cubic-bezier(.2,.8,.2,1) both;
+}
+.box-wrap.open .ribbon-v {
+  transform:translateY(3px) scaleY(.15);
+  opacity:0;
+  transition:transform .65s ease .12s,opacity .5s ease .12s;
+}
+.box-wrap.open .ribbon-h {
+  transform:scaleX(.12);
+  opacity:0;
+  transition:transform .65s ease .12s,opacity .5s ease .12s;
+}
+.box-wrap.open .seal {
+  transform:translateY(18px) scale(.45);
+  opacity:0;
+  animation:none;
+  transition:transform .55s ease,opacity .45s ease;
+}
+@media(prefers-reduced-motion:reduce) {
+  .lid,.box-wrap.open .ribbon-v,.box-wrap.open .ribbon-h,.box-wrap.open .seal {
+    transition:none!important;
+  }
+}
