@@ -1089,3 +1089,23 @@ input:focus,textarea:focus { border-color:#9b742d; box-shadow:0 0 0 3px #c39a421
   58% {filter:brightness(1.05) drop-shadow(0 0 5px #fff5c5); }
 }
 @media(prefers-reduced-motion:reduce) { .ring-gem {animation:none!important} }
+
+
+/* Moving warm spotlight sweep across the rotating rings and diamonds */
+.jewel-display::after {
+  content:"";position:absolute;z-index:8;top:4%;bottom:20%;left:-38%;width:42%;
+  pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 0%,#fff0 22%,#fff7d022 40%,#fff8d9a8 49%,#fff4c044 57%,transparent 78%);
+  filter:blur(7px);mix-blend-mode:screen;
+  transform:skewX(-18deg);
+  animation:ringSpotlightSweep 6.5s ease-in-out infinite;
+}
+@keyframes ringSpotlightSweep {
+  0%,12% {left:-42%;opacity:0}
+  20% {opacity:.8}
+  48% {left:105%;opacity:.9}
+  58%,100% {left:105%;opacity:0}
+}
+@media(prefers-reduced-motion:reduce) {
+  .jewel-display::after {animation:none!important;display:none}
+}
