@@ -591,3 +591,98 @@ input:focus,textarea:focus { border-color:#9b742d; box-shadow:0 0 0 3px #c39a421
   .floating-invitation,.card-reveal-aura { animation:none!important; }
   .invitation-face,.invitation-face::after { animation:none!important; }
 }
+
+
+/* ===== FINAL LUXURY FINISH: TYPOGRAPHY, FOIL & MOBILE POLISH ===== */
+.cross,.invitation-cross,.brand {
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-variant-emoji:text;
+}
+.stage > .cross {
+  color:#f1d99c;
+  font-size:38px;
+  line-height:1;
+  text-shadow:0 0 14px #f3dfaa55,0 2px 3px #0008;
+  margin-bottom:18px;
+}
+.card-reveal-stage .card-kicker {
+  max-width:340px;
+  line-height:1.9;
+  text-shadow:0 1px 12px #e7c77830;
+}
+.floating-invitation {
+  filter:drop-shadow(0 35px 45px #000b) drop-shadow(0 0 22px #d4af3720);
+}
+.invitation-face {
+  border:1px solid #f5dfa0;
+  background:
+    radial-gradient(ellipse at 50% 0%,#fff3 0%,transparent 38%),
+    radial-gradient(ellipse at 50% 100%,#d4af3710,transparent 50%),
+    repeating-linear-gradient(125deg,#ffffff09 0 1px,transparent 1px 6px),
+    linear-gradient(145deg,#6b1b2d 0%,#410b1b 46%,#23040d 100%);
+  box-shadow:
+    inset 0 0 0 5px #3c0914,
+    inset 0 0 0 6px #e4c477,
+    inset 0 0 0 10px #3c0914,
+    inset 0 0 0 11px #d4af3766,
+    inset 0 0 45px #080104aa,
+    0 0 0 1px #f9e7b355,
+    0 0 38px #d4af3730;
+}
+.invitation-face::before {
+  inset:17px;
+  border:1px solid #f0d99b99;
+  box-shadow:inset 0 0 0 1px #d4af3720;
+}
+.invitation-inner-border { inset:24px;border-color:#f2d99955; }
+.invitation-cross {
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:34px;
+  font-weight:400;
+  color:#f6e5b5;
+  line-height:1;
+  margin:0 0 15px;
+  text-shadow:0 0 16px #f3dfaa88,0 2px 3px #0008;
+}
+.invitation-overline,.invitation-caption,.invitation-bottom {
+  color:#f0d99b;
+  letter-spacing:2.2px;
+  text-shadow:0 1px 8px #d4af3725;
+}
+.invitation-script { color:#fff5df;font-size:18px; }
+.invitation-rule { color:#f3d88e; }
+.invitation-rule::before,.invitation-rule::after {
+  background:linear-gradient(90deg,transparent,#f0d58c 45%,#a97a2c);
+}
+.invitation-names {
+  color:#fff1cb;
+  text-shadow:0 1px 0 #8d641c,0 3px 15px #f5d78a66;
+  letter-spacing:.2px;
+}
+.invitation-date {
+  color:#ffe7a8;
+  text-shadow:0 0 12px #d4af3730;
+}
+.invitation-venue { color:#f9edda; }
+.invitation-bottom { bottom:29px; }
+.card-reveal-note {
+  max-width:360px;
+  color:#f5e4bf;
+  text-shadow:0 2px 12px #0008;
+}
+.card-reveal-stage .gold-btn {
+  min-height:52px;
+  padding:14px 27px;
+  border:1px solid #fff0b0;
+  background:linear-gradient(110deg,#9b6b20 0%,#e5c36e 23%,#fff0b0 48%,#c99b3d 72%,#f4d98f 100%);
+  color:#3b0712;
+  box-shadow:0 9px 30px #d4af3750,inset 0 1px 0 #fff9;
+  letter-spacing:.15px;
+}
+@media(max-width:560px) {
+  .stage > .cross { font-size:34px;margin-bottom:14px; }
+  .floating-invitation { width:min(310px,78vw); }
+  .invitation-face { padding:23px 15px; }
+  .invitation-names { font-size:clamp(33px,9vw,42px); }
+  .invitation-overline,.invitation-caption { font-size:7px;letter-spacing:1.7px; }
+}
