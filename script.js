@@ -133,19 +133,17 @@
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
 
-  // Wishes: local fallback. Configure Supabase in README for cross-device sharing.
-  const defaults = [
-    {name:"Father Thomas & Family",message:"May Almighty God abundantly bless your marriage with grace, love, and endless happiness!",time:"Sample wish"},
-    {name:"Dr. Mathew & Alice",message:"Heartiest congratulations! Excited to celebrate this blessed occasion in Mutholapuram.",time:"Sample wish"}
-  ];
+  // Guest wishes: show only messages actually submitted by visitors.
+  // New submissions are placed first in the preview.
   const KEY="justeena_jobin_wishes_v2";
   let wishes=[];
   try { wishes=JSON.parse(localStorage.getItem(KEY)||"[]"); if(!Array.isArray(wishes)) wishes=[]; } catch { wishes=[]; }
   const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function renderWishes(){
-    const all=[...wishes,...defaults];
-    $("wishes-list").innerHTML=all.map(w=>`<article class="wish"><b>${esc(w.name)}</b><small>${esc(w.time)}</small><p>${esc(w.message)}</p></article>`).join("");
-    $("wish-count").textContent=`${all.length} Wishes`;
+    $("wishes-list").innerHTML=wishes.length
+      ? wishes.map(w=>`<article class="wish"><b>${esc(w.name)}</b><small>${esc(w.time)}</small><p>${esc(w.message)}</p></article>`).join("")
+      : '<p class="muted">No wishes yet. Be the first to leave a blessing.</p>';
+    $("wish-count").textContent=`${wishes.length} Wishes`;
   }
   $("wish-form").addEventListener("submit",e=>{
     e.preventDefault();
@@ -154,7 +152,7 @@
     wishes.unshift({name,message,time:"Just now"});
     try { localStorage.setItem(KEY,JSON.stringify(wishes.slice(0,100))); } catch {}
     renderWishes(); e.target.reset();
-    $("storage-note").textContent="Saved on this device. To share wishes with all guests, follow the Supabase setup in README.";
+    $("storage-note").textContent="Your wish has been added to the preview on this device.";
   });
   renderWishes();
 
