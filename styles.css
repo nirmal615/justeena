@@ -983,3 +983,27 @@ input:focus,textarea:focus { border-color:#9b742d; box-shadow:0 0 0 3px #c39a421
 @media(prefers-reduced-motion:reduce) {
   .crystal-spotlight,.crystal-halo,.crystal-heart-wrap,.crystal-heart,.heart-spark,.crystal-reflection {animation:none!important}
 }
+
+
+/* Floating intertwined rings refinement */
+.jewel-display { animation: displayFloat 6s ease-in-out infinite; }
+.ring-orbit {
+  background:
+    linear-gradient(#43101b,#43101b) padding-box,
+    conic-gradient(from 10deg,#684313 0deg,#fff0ae 38deg,#b47a20 78deg,#fff8d7 112deg,#9a671b 155deg,#f8df9a 205deg,#80551b 255deg,#fff0ae 310deg,#684313 360deg) border-box;
+  box-shadow:inset 0 4px 7px #fff9,inset 0 -9px 13px #16040a,
+    0 10px 20px #0009,0 0 28px #e8c87555;
+}
+.ring-orbit::before {
+  content:"";position:absolute;top:-17px;left:50%;width:17px;height:17px;
+  transform:translateX(-50%) rotate(45deg);
+  background:linear-gradient(135deg,#fffef0 0%,#f7df9a 38%,#a97522 100%);
+  border:1px solid #fff3c4;border-radius:3px 3px 7px 3px;
+  box-shadow:0 0 14px #ffe9a6,0 0 28px #e9c87588;
+}
+.ring-orbit::after { inset:5px;border-color:#fff5c8;opacity:.78; }
+.orbit-a { animation:ringTurnA 10s ease-in-out infinite; }
+.orbit-b { animation:ringTurnB 10s ease-in-out infinite; }
+@media(prefers-reduced-motion:reduce) {
+  .jewel-display,.ring-orbit {animation:none!important}
+}
