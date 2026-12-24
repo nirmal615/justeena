@@ -686,3 +686,61 @@ input:focus,textarea:focus { border-color:#9b742d; box-shadow:0 0 0 3px #c39a421
   .invitation-names { font-size:clamp(33px,9vw,42px); }
   .invitation-overline,.invitation-caption { font-size:7px;letter-spacing:1.7px; }
 }
+
+
+/* ===== THREE-DIMENSIONAL GOLD ORNAMENTS: NO CROSS ICONS ===== */
+.luxury-emblem {
+  position:relative;width:78px;height:78px;margin:0 auto 18px;
+  display:grid;place-items:center;perspective:500px;
+  filter:drop-shadow(0 0 16px #e8c87555);
+}
+.emblem-ring {
+  position:absolute;width:58px;height:58px;border:1.5px solid #f2d58d;
+  border-radius:50%;box-shadow:inset 0 0 10px #d4af3725,0 0 12px #d4af3735;
+}
+.ring-one { transform:rotateX(66deg) rotateZ(-24deg);animation:orbitGold 7s linear infinite; }
+.ring-two { width:48px;height:68px;border-color:#b88938;transform:rotateY(68deg) rotateZ(28deg);animation:orbitGoldReverse 9s linear infinite; }
+.emblem-gem {
+  display:grid;place-items:center;width:22px;height:22px;
+  color:#fff0bd;font-size:21px;text-shadow:0 0 15px #f6d98c;
+  animation:gemPulse 2.8s ease-in-out infinite;
+}
+.brand-mark { color:#bd9140;font-size:20px;text-shadow:0 0 10px #d4af3755; }
+.hero-ornament {
+  display:grid;place-items:center;width:48px;height:48px;margin:8px auto 14px;
+  color:#f1d99c;font-size:27px;border:1px solid #c39a42;
+  border-radius:50%;box-shadow:inset 0 0 0 4px #d4af3718,0 0 22px #d4af3725;
+  animation:gemPulse 4s ease-in-out infinite;
+}
+.invitation-crest {
+  width:45px;height:45px;display:grid;place-items:center;
+  color:#f6e5b5;font-size:25px;border:1px solid #e4c477;
+  border-radius:50%;margin:0 0 14px;
+  box-shadow:inset 0 0 0 4px #d4af371a,0 0 18px #d4af3730;
+  animation:gemPulse 3.4s ease-in-out infinite;
+}
+@keyframes orbitGold { to{transform:rotateX(66deg) rotateZ(336deg)} }
+@keyframes orbitGoldReverse { to{transform:rotateY(68deg) rotateZ(-332deg)} }
+@keyframes gemPulse { 0%,100%{filter:brightness(.9);transform:scale(.96)} 50%{filter:brightness(1.35);transform:scale(1.08)} }
+
+/* Card gets a slow, dimensional parallax-like float without aggressive movement. */
+.floating-invitation { transform-style:preserve-3d; }
+.invitation-face {
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  transition:box-shadow .5s ease;
+}
+.invitation-face::before { transform:translateZ(2px); }
+.invitation-inner-border { transform:translateZ(3px); }
+.invitation-names,.invitation-date,.invitation-venue,.invitation-script {
+  text-shadow:0 1px 12px #e7c77822;
+}
+#unboxing-stage .lid::after {
+  content:"J  ✦  J";
+  color:#f6e4ad;
+  font:600 35px var(--head);
+  letter-spacing:4px;
+}
+@media(prefers-reduced-motion:reduce) {
+  .ring-one,.ring-two,.emblem-gem,.hero-ornament,.invitation-crest { animation:none!important; }
+}
