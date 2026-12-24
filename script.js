@@ -66,13 +66,18 @@
   $("royal-box").addEventListener("click", () => {
     const box = $("royal-box");
     if (box.classList.contains("open")) return;
+    const stage = $("unboxing-stage");
     box.classList.add("open");
+    stage.classList.add("cinematic-flash");
     playOpeningSound();
     burstGoldDust();
+    setTimeout(() => burstGoldDust(), 850);
+    setTimeout(() => stage.classList.remove("cinematic-flash"), 1250);
+    // Let the hinged lid finish opening and the invitation rise before changing scenes.
     setTimeout(() => {
-      $("unboxing-stage").classList.remove("active");
-      setTimeout(() => $("heart-reveal-stage").classList.add("active"), 350);
-    }, 1150);
+      stage.classList.remove("active");
+      setTimeout(() => $("heart-reveal-stage").classList.add("active"), 450);
+    }, 2650);
   });
   $("single-heart-card").addEventListener("click", () => {
     if ($("single-heart-card").classList.contains("revealed")) return;
