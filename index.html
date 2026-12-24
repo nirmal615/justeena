@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#2a040b">
+  <meta name="description" content="Wedding invitation of Justeena and Jobin, 2 January 2027, at St. Sebastian's Church, Mutholapuram.">
+  <title>Justeena &amp; Jobin | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <section id="unboxing-stage" class="stage active" aria-label="Open wedding invitation">
+    <div class="glow"></div>
+    <p class="cross">✝</p>
+    <p class="intro-script">Together in love, united in marriage...</p>
+    <p class="intro-date">02 January 2027 · 10:30 AM</p>
+    <button id="royal-box" class="box-wrap" aria-label="Open the wedding invitation">
+      <span class="box">
+        <span class="letter"><b>✝</b><strong>Wedding</strong><small>You are cordially invited</small></span>
+        <span class="lid"><b>J &amp; J</b></span>
+        <span class="ribbon-v"></span><span class="ribbon-h"></span>
+        <span class="seal">♥<small>UNTIE</small></span>
+      </span>
+      <span class="tap">☞ Tap the seal to open the invitation</span>
+    </button>
+  </section>
+
+  <section id="heart-reveal-stage" class="stage" aria-label="Couple reveal">
+    <p class="cross">✝</p>
+    <h2 class="intro-script">One heart. One beautiful beginning.</h2>
+    <p class="muted-light">Tap the heart to discover who they belong to.</p>
+    <button id="single-heart-card" class="heart-card">
+      <span id="heart-symbol-icon" class="heart">♡</span>
+      <span id="single-heart-label" class="heart-label">TAP TO DISCOVER</span>
+      <span id="revealed-names-text" class="revealed-names"></span>
+    </button>
+    <div id="unified-reveal-box" class="reveal-action hidden">
+      <p>♥ &nbsp; HOLY MATRIMONY &nbsp; ♥</p>
+      <small>Wedding Celebration · 02 January 2027</small>
+      <button id="enter-invitation-btn" class="gold-btn">Enter Celebration Suite ↓</button>
+    </div>
+  </section>
+
+  <main id="main-app" class="site locked">
+    <header class="nav">
+      <a href="#top" class="brand">✝ <span>Justeena &amp; Jobin</span></a>
+      <button id="audio-toggle" class="audio-btn" aria-label="Toggle ambient music">♫ <span id="audio-status">Music off</span></button>
+    </header>
+
+    <section id="top" class="hero card reveal">
+      <p class="eyebrow">TOGETHER WITH THEIR FAMILIES</p>
+      <p class="cross gold">✝</p>
+      <h1 class="script shimmer">Justeena &amp; Jobin</h1>
+      <h2>WEDDING CELEBRATION</h2>
+      <p class="date-line">SATURDAY, 02 JANUARY 2027</p>
+      <p class="event-line">10:30 AM &nbsp;·&nbsp; St. Sebastian’s Church, Mutholapuram</p>
+      <div class="countdown">
+        <p class="eyebrow">COUNTDOWN TO THE WEDDING DAY</p>
+        <div class="count-grid">
+          <div><b id="cd-days">—</b><small>Days</small></div>
+          <div><b id="cd-hours">—</b><small>Hours</small></div>
+          <div><b id="cd-mins">—</b><small>Mins</small></div>
+          <div><b id="cd-secs">—</b><small>Secs</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reveal">
+      <p class="eyebrow">WITH THE BLESSINGS OF THEIR FAMILIES</p><h2 class="section-title">The Families</h2>
+      <div class="family-grid">
+        <article><b>BRIDE’S FAMILY</b><p>Mr. Georgekutty George &amp; Mrs. Saly</p><small>Thelliyil House, Erattupetta</small></article>
+        <article><b>GROOM’S FAMILY</b><p>Mr. V. Joy &amp; Mrs. Elsy Joy</p><small>Vattapparayil House, Elanji</small></article>
+      </div>
+    </section>
+
+    <section class="quote card reveal"><span>“</span><blockquote>I have found the one whom my soul loves.</blockquote><cite>— Song of Solomon 3:4</cite></section>
+
+    <section class="reveal">
+      <p class="eyebrow">THE DETAILS</p><h2 class="section-title">Holy Wedding Ceremony</h2>
+      <div class="detail-grid">
+        <article><b>02 JANUARY 2027</b><small>Saturday morning</small></article>
+        <article><b>10:30 AM</b><small>Indian Standard Time</small></article>
+        <article><b>ST. SEBASTIAN’S CHURCH</b><small>Holy Wedding Ceremony</small></article>
+        <article><b>MUTHOLAPURAM</b><small>Kerala, India</small></article>
+      </div>
+    </section>
+
+    <section id="venue" class="venue card reveal">
+      <img src="assets/church.webp" alt="St. Sebastian’s Church, Mutholapuram">
+      <div class="venue-copy"><p class="eyebrow">THE WEDDING VENUE</p><h2>St. Sebastian’s Church, Mutholapuram</h2>
+        <p>02 January 2027 · 10:30 AM</p><p>Mutholapuram, Kerala, India</p>
+        <a class="gold-btn map-btn" href="https://maps.google.com/?q=St.+Sebastian%27s+Church+Mutholapuram+Kerala" target="_blank" rel="noopener">⌖ Open in Google Maps</a>
+      </div>
+    </section>
+
+    <section class="two-col reveal">
+      <article class="card"><h3>Wedding Reception</h3><p>The ceremony will be followed by a reception at the Parish Hall.</p><p><b>Contact:</b> 9778763050</p></article>
+      <article class="card"><h3>Save the Date</h3><p>Add this sacred celebration to your calendar.</p><button id="gcal-btn" class="outline-btn">Google Calendar</button><button id="ical-btn" class="outline-btn">Apple / iCal</button></article>
+    </section>
+
+    <section class="card reveal" id="wishes">
+      <p class="eyebrow">SHOW YOUR LOVE</p><h2 class="section-title">Blessings &amp; Wishes</h2>
+      <p class="muted">Send your heartfelt congratulations and prayers to the couple.</p>
+      <form id="wish-form">
+        <input id="guest-name" maxlength="70" placeholder="Your full name" required>
+        <textarea id="guest-message" maxlength="500" rows="3" placeholder="Write your blessing or message..." required></textarea>
+        <button class="gold-btn" type="submit">Send Blessings ♥</button>
+      </form>
+      <p class="storage-note" id="storage-note">Wishes are currently saved on this device only. See README to enable shared wishes.</p>
+      <div class="feed-head"><b>Recent Wishes</b><span id="wish-count">2 Wishes</span></div>
+      <div id="wishes-list" class="wishes-list"></div>
+    </section>
+
+    <footer class="card footer reveal">
+      <p class="cross gold">✝</p><p class="footer-message">“We would love to celebrate this beautiful moment with you.”</p>
+      <h2 class="script shimmer">Justeena &amp; Jobin</h2><p class="eyebrow">02 JANUARY 2027 · MUTHOLAPURAM</p>
+      <button id="back-to-top" class="top-btn" aria-label="Back to top">↑</button>
+      <small>Wedding Invitation · Kerala, India</small>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
