@@ -161,7 +161,7 @@
   // Lightweight ambient gold particles; pauses when tab is hidden.
   const canvas=$("fx-canvas"), ctx=canvas.getContext("2d");
   let w=0,h=0,particles=[];
-  function resize(){const dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:28},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+1,v:Math.random()*.45+.15,a:Math.random()*.55+.2}));}
+  function resize(){const dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:innerWidth<600?12:28},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.7,v:Math.random()*.35+.12,a:Math.random()*.45+.18}));}
   resize();addEventListener("resize",resize);
   function frame(){
     if(document.hidden){requestAnimationFrame(frame);return;}
