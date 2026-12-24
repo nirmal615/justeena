@@ -79,14 +79,6 @@
       setTimeout(() => $("heart-reveal-stage").classList.add("active"), 450);
     }, 2650);
   });
-  $("single-heart-card").addEventListener("click", () => {
-    if ($("single-heart-card").classList.contains("revealed")) return;
-    $("single-heart-card").classList.add("revealed");
-    $("heart-symbol-icon").textContent = "♥";
-    $("single-heart-label").hidden = true;
-    $("revealed-names-text").textContent = couple;
-    $("unified-reveal-box").classList.remove("hidden");
-  });
   $("enter-invitation-btn").addEventListener("click", () => {
     $("heart-reveal-stage").classList.remove("active");
     setTimeout(() => {
